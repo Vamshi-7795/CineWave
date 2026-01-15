@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CineWave</title>
+    {% load static %}
+<link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0F0F0F;
+    color: white;
+}
+
+
+        .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: linear-gradient(to bottom, black, transparent);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    color: #00C2FF;
+    font-weight: 600;
+}
+
+.menu a, .menu span {
+    margin-left: 25px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.menu a:hover {
+    color: #00C2FF;
+}
+
+
+        /* MOVIE GRID CSS */
+        .movie-card {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.movie-card h4 {
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">CineWave</div>
+    <div class="content">
+    {% block content %}{% endblock %}</div>
+
+
+        <div class="menu">
+            <a href="{% url 'home' %}">Home</a>
+
+            {% if user.is_authenticated %}
+                <span>Hi, {{ user.username }}</span>
+                <a href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Sign Up</a>
+            {% endif %}
+        </div>
+    </div>

@@ -1,0 +1,45 @@
+{% extends 'content/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- HERO / LOGO SECTION -->
+<div style="
+    height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at top, #111, #000);
+">
+
+    <img src="{% static 'images/cinewave_logo.png' %}"
+         alt="CineWave Logo"
+         style="width:220px; margin-bottom:25px;">
+
+    <h1 style="font-size:42px; margin-bottom:10px;">
+        Welcome to CineWave
+    </h1>
+
+    <p style="max-width:500px; font-size:16px; opacity:0.85;">
+        Ride the Wave of Entertainment
+    </p>
+
+</div>
+
+<!-- MOVIE SECTION -->
+<h2 style="margin-top:40px;">Latest Movies</h2>
+
+<div class="movie-grid">
+    {% for movie in movies %}
+        <div class="movie-card">
+            <a href="{% url 'movie_detail' movie.id %}">
+                <img src="{{ movie.poster.url }}" alt="{{ movie.title }}">
+            </a>
+            <h4>{{ movie.title }}</h4>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
